@@ -146,9 +146,6 @@
       <button class="btn btn-green" onclick="copyAddress()">
         📋 Скопировать адрес
       </button>
-      <button class="btn btn-blue" onclick="openTrustWallet()">
-        🚀 Открыть Trust Wallet (5 USDT)
-      </button>
       <button class="back-btn" onclick="showScreen('screen-cover')">← Назад</button>
     </div>
   </div>
@@ -179,24 +176,10 @@
     function copyAddress() {
       const addr = document.getElementById('usdt-address').textContent;
       navigator.clipboard.writeText(addr).then(() => {
-        tg.showAlert('Адрес скопирован!');
+        tg.showAlert('Адрес скопирован! Открой Trust Wallet и вставь адрес.');
       }).catch(() => {
         tg.showAlert('Адрес: ' + addr);
       });
-    }
-
-    // Открыть Trust Wallet с суммой 5 USDT
-    function openTrustWallet() {
-      const address = '0x9EE64C19De21849c32e02Fc4b29c1789250b78C9';
-      const amount = '5';
-      const trustLink = `trust://send?asset=c20000714&address=${address}&amount=${amount}`;
-      const fallback = `https://link.trustwallet.com/send?address=${address}&asset=USDT&network=bsc&amount=${amount}`;
-      
-      tg.openLink(trustLink, { try_instant_view: false });
-      
-      setTimeout(() => {
-        tg.openLink(fallback);
-      }, 1500);
     }
   </script>
 </body>
